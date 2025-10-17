@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aranha Atacado - Catálogo de Produtos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <h1>Aranha Atacado</h1>
+        <p>Catálogo de produtos no atacado para o seu negócio.</p>
+    </header>
+
+    <main>
+        <section class="carrossel-container">
+            <div class="carrossel-produtos" id="carrossel-produtos">
+                </div>
+            <button class="botao-navegacao prev" id="botao-prev" aria-label="Anterior">&#10094;</button>
+            <button class="botao-navegacao next" id="botao-next" aria-label="Próximo">&#10095;</button>
+        </section>
+
+        <section class="promocao-container">
+            <h2>Promoção do Dia</h2>
+            <div class="promocao-produtos" id="promocao-produtos">
+                </div>
+        </section>
+
+        <section class="lista-produtos-container">
+            <h2>Produtos Disponíveis</h2>
+            <div class="busca-container">
+                <input type="text" id="campo-busca" placeholder="Buscar produtos...">
+            </div>
+            <ul class="lista-produtos" id="lista-produtos">
+                </ul>
+        </section>
+
+        <section id="orcamento-section">
+            <h2>Seu Orçamento</h2>
+            <ul id="lista-orcamento">
+                </ul>
+            <h3 id="total-orcamento">Total: R$ 0,00</h3>
+            <button id="btn-gerar-orcamento">Gerar Orçamento</button>
+        </section>
+        
+        <div id="modal-orcamento" class="modal">
+            <div class="modal-conteudo">
+                <span class="fechar" aria-label="Fechar">&times;</span>
+                <pre id="conteudo-modal"></pre>
+                <button id="btn-copiar-orcamento">Copiar Orçamento</button>
+            </div>
+        </div>
+    </main>
+    
+    <script src="promocoes.js"></script>
+    <script src="produtos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

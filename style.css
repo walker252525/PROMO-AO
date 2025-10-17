@@ -1,0 +1,416 @@
+/* --- ESTILOS GERAIS (MOBILE-FIRST) --- */
+
+:root {
+    --vermelho-principal: #FF0000;
+    --preto-principal: #000000;
+    --amarelo-destaque: #FFD700;
+    --cinza-escuro: #1a1a1a;
+    --cinza-claro: #cccccc;
+    --branco-puro: #ffffff;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--vermelho-principal);
+    color: var(--branco-puro);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+h1, h2, h3 {
+    color: var(--amarelo-destaque);
+    font-weight: 600;
+}
+
+p {
+    color: var(--cinza-claro);
+}
+
+main {
+    width: 100%;
+    padding: 20px 0;
+}
+
+.header {
+    background-color: var(--preto-principal);
+    width: 100%;
+    padding: 30px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.header h1 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.header p {
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+section {
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: var(--preto-principal);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* --- CARROSSEL --- */
+.carrossel-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.carrossel-produtos {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cartao-produto {
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.cartao-produto img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cartao-produto h2 {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+.cartao-produto .preco {
+    font-weight: bold;
+    color: var(--amarelo-destaque);
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.botao-navegacao {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--amarelo-destaque);
+    border: none;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 2.5rem;
+    z-index: 10;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border-radius: 50%;
+}
+
+.botao-navegacao:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.botao-navegacao.prev {
+    left: 20px;
+}
+
+.botao-navegacao.next {
+    right: 20px;
+}
+
+
+/* --- PROMOÇÕES --- */
+.promocao-produtos {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.promocao-produtos::-webkit-scrollbar {
+    height: 8px;
+}
+
+.promocao-produtos::-webkit-scrollbar-thumb {
+    background-color: var(--vermelho-principal);
+    border-radius: 10px;
+}
+
+.promocao-produtos::-webkit-scrollbar-track {
+    background-color: var(--cinza-escuro);
+}
+
+.promocao-card {
+    min-width: 200px;
+    background-color: var(--cinza-escuro);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.promocao-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- LISTA DE PRODUTOS --- */
+.busca-container {
+    margin-bottom: 20px;
+}
+
+#campo-busca {
+    width: calc(100% - 40px);
+    padding: 12px 20px;
+    border: 2px solid var(--amarelo-destaque);
+    border-radius: 8px;
+    background-color: var(--cinza-escuro);
+    color: var(--branco-puro);
+    font-size: 1rem;
+    outline: none;
+}
+
+.lista-produtos {
+    list-style: none;
+    padding: 0;
+}
+
+.item-lista-produto {
+    background-color: var(--cinza-escuro);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.item-lista-produto img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.item-lista-produto h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.item-lista-produto .preco-lista {
+    font-weight: bold;
+    color: var(--amarelo-destaque);
+    font-size: 1rem;
+}
+
+/* --- ORÇAMENTO --- */
+#orcamento-section h2 {
+    margin-bottom: 20px;
+}
+
+#lista-orcamento {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 15px;
+    background-color: var(--cinza-escuro);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.item-orcamento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #333333;
+    color: var(--branco-puro);
+}
+
+.item-orcamento:last-child {
+    border-bottom: none;
+}
+
+#total-orcamento {
+    text-align: right;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--amarelo-destaque);
+    margin-top: 20px;
+}
+
+.adicionar-orcamento, #btn-gerar-orcamento {
+    background-color: var(--vermelho-principal);
+    color: var(--branco-puro);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.adicionar-orcamento:hover, #btn-gerar-orcamento:hover {
+    background-color: #e60000;
+}
+
+.remover-item {
+    background-color: var(--amarelo-destaque);
+    color: var(--preto-principal);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* --- Estilos para o Modal (Janela Pop-up) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal-conteudo {
+    background-color: var(--preto-principal);
+    color: var(--branco-puro);
+    margin: 10% auto;
+    padding: 30px;
+    border: 2px solid var(--amarelo-destaque);
+    width: 90%;
+    max-width: 600px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fechar {
+    color: var(--amarelo-destaque);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.fechar:hover, .fechar:focus {
+    color: var(--vermelho-principal);
+    text-decoration: none;
+}
+
+#conteudo-modal {
+    white-space: pre-wrap;
+    font-family: 'Poppins', monospace;
+    font-size: 1rem;
+    line-height: 1.8;
+    background-color: var(--cinza-escuro);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid var(--vermelho-principal);
+}
+
+#btn-copiar-orcamento {
+    background-color: var(--amarelo-destaque);
+    color: var(--preto-principal);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: background-color 0.3s ease;
+}
+
+#btn-copiar-orcamento:hover {
+    background-color: #ffc200;
+}
+
+
+/* --- MEDIA QUERIES PARA LAYOUT MAIOR (DESKTOP) --- */
+@media (min-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+
+    .header h1 {
+        font-size: 2.5rem;
+    }
+
+    .header p {
+        font-size: 1rem;
+    }
+    
+    .cartao-produto {
+        min-width: 100%;
+    }
+
+    .cartao-produto img {
+        max-height: 450px;
+        margin-bottom: 20px;
+    }
+
+    .cartao-produto h2 {
+        font-size: 1.8rem;
+    }
+    
+    .cartao-produto .preco {
+        font-size: 1.5rem;
+    }
+
+    .botao-navegacao {
+        display: block;
+    }
+
+    .item-lista-produto {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .item-lista-produto img {
+        width: 80px;
+        height: 80px;
+        margin: 0 20px 0 0;
+    }
+
+    .item-orcamento {
+        flex-direction: row;
+    }
+}
