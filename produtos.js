@@ -1,8 +1,10 @@
 // =========================================================
-// ARRAY ÚNICO E CONSOLIDADO: 'produtos' (75 itens no total)
+// ARRAY ÚNICO E CONSOLIDADO: 'produtos' (82 itens no total)
+// O array foi definido com 'let' para permitir a concatenação
+// dos novos itens logo em seguida.
 // =========================================================
-const produtos = [
-    // --- 63 Produtos Originais ---
+let produtos = [
+    // --- 63 Produtos Originais + 12 Novos Produtos de Ração/Frango ---
     { nome: "Abacaxi", descricao: "Produto: Abacaxi <br> Preço Atual: R$ 5,99 <br> Preço Original: R$ 7,99 <br> Atacado: ABACAXI CX C/10 UN", preco: "65,00 por 59,90", imagem: "imagens/abacaxi.jpg", precoAtacado: 59.90 },
     { nome: "Abs Always Suave c/ Abas", descricao: "Produto: Abs Always Suave c/ Abas <br> Preço Atual: R$ 5,39 <br> Preço Original: R$ 7,19 <br> Atacado: Não disponível", preco: "Não disponível", imagem: "imagens/abs.jpg", precoAtacado: null },
     { nome: "Açúcar Barraçol 1kg", descricao: "Produto: Açúcar Barraçol 1kg <br> Preço Atual: R$ 3,99 <br> Preço Original: - <br> Atacado: ACUCAR BARRALCOOL 1KG FDC/30", preco: "116,00", imagem: "imagens/acucar.jpg", precoAtacado: 116.00 },
@@ -99,9 +101,8 @@ const produtos = [
     { nome: "Margarina Doriana c/ Sal 250g", descricao: "Atacado: MARGARINA DORIANA C/SAL 250G CX C/24", preco: "127,25", imagem: "imagens/doriana.jpg", precoAtacado: 127.25 },
     { nome: "Margarina Primor 250g", descricao: "Produto: MARGARINA PRIMOR 250 GR", preco: "3,49", imagem: "imagens/primor.jpg", precoAtacado: null },
     { nome: "Hambúrguer Friboi", descricao: "Atacado: HAMBURGUER FRIBOI CX C/36", preco: "53,00", imagem: "imagens/hamburguer-friboi.jpg", precoAtacado: 53.00 },
-    
-    // --- 12 Novos Produtos de Ração e Frango ---
-    // (Lembre-se de trocar "imagens/padrao.jpg" pelas imagens corretas depois!)
+
+    // --- 12 Novos Produtos de Ração e Frango (Do seu array original) ---
     {
         nome: "Ração All Dog Adulto Carne/Cereais 25KG",
         descricao: "Atacado: RACAO ALL DOG ADULTO CARNE/CEREAIS 25KG",
@@ -188,8 +189,64 @@ const produtos = [
     }
 ];
 
-// O array 'produtos' agora tem todos os itens.
-// Não é necessário o `concat()` nem o 'todosOsProdutos'.
+// =========================================================
+// NOVOS PRODUTOS A SEREM ADICIONADOS (7 Itens)
+// O array original 'produtos' será atualizado com estes novos.
+// =========================================================
+const novosProdutos = [
+    {
+        nome: "Água Sanitária Brilux 1L",
+        descricao: "Atacado: AGUA SANITARIA BRILUX 1L CX C/12",
+        preco: "R$ 32,79",
+        imagem: "imagens/padrao.jpg", // Substitua pelo caminho da imagem real
+        precoAtacado: 32.79
+    },
+    {
+        nome: "Água Sanitária Econômica 1L",
+        descricao: "Atacado: AGUA SANITARIA ECONOMICA 1L CX/12",
+        preco: "R$ 38,00",
+        imagem: "imagens/padrao.jpg", // Substitua pelo caminho da imagem real
+        precoAtacado: 38.00
+    },
+    {
+        nome: "Água Sanitária Qualybril 1L (Novo Preço)",
+        descricao: "Atacado: AGUA SANITARIA QUALYBRIL 1LT CX12UN",
+        preco: "R$ 24,59",
+        imagem: "imagens/agua.jpg", // Imagem existente
+        precoAtacado: 24.59
+    },
+    {
+        nome: "Amaciante Brinort Premium 2L",
+        descricao: "Atacado: AMACIANTE BRINORT PREMIUM 2L FD C6",
+        preco: "R$ 35,99",
+        imagem: "imagens/padrao.jpg", // Substitua pelo caminho da imagem real
+        precoAtacado: 35.99
+    },
+    {
+        nome: "Amaciante Downy Frescor da Primavera 1,5L",
+        descricao: "Atacado: AMACIANTE CONC DOWNY FRESCOR DA PRIMAVERA 1,5L FD/ 9 UN",
+        preco: "R$ 269,91",
+        imagem: "imagens/padrao.jpg", // Substitua pelo caminho da imagem real
+        precoAtacado: 269.91
+    },
+    {
+        nome: "Bolacha de Motor Papaguara 300g",
+        descricao: "Atacado: BOLACHA DE MOTOR PAPAGUARA 300G CX 24UN",
+        preco: "R$ 160,49",
+        imagem: "imagens/padrao.jpg", // Substitua pelo caminho da imagem real
+        precoAtacado: 160.49
+    },
+    {
+        nome: "Sal Moído Potiguar 1kg (Novo Preço)",
+        descricao: "Atacado: SAL MOIDO POTIGUAR 1KG FD C/30",
+        preco: "R$ 42,49",
+        imagem: "imagens/sal-potiguar.jpg", // Imagem existente
+        precoAtacado: 42.49
+    }
+];
+
+// O array 'produtos' é atualizado com a concatenação dos novos itens.
+produtos = produtos.concat(novosProdutos);
+
 console.log(`O array 'produtos' agora tem ${produtos.length} itens.`);
-// Você pode usar 'produtos' em seu código daqui para frente.
-// console.log(produtos); // Descomente se quiser ver todos os 75 itens
+// console.log(produtos); // Descomente para ver todos os 82 itens no console.
